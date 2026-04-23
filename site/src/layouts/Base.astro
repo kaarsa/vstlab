@@ -1,0 +1,47 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+}
+const { title, description, canonical } = Astro.props;
+const siteUrl = import.meta.env.SITE_URL || 'https://example.com';
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="article" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; line-height: 1.7; color: #1a1a1a; max-width: 860px; margin: 0 auto; padding: 1.5rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.4rem; margin: 2rem 0 0.5rem; }
+    h3 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; }
+    p { margin-bottom: 1rem; }
+    a { color: #0066cc; }
+    .disclosure { font-size: 0.8rem; color: #666; border-left: 3px solid #ddd; padding: 0.5rem 1rem; margin: 1.5rem 0; }
+    .affiliate-btn { display: inline-block; background: #0066cc; color: #fff; padding: 0.6rem 1.2rem; border-radius: 4px; text-decoration: none; font-weight: 600; margin: 0.5rem 0; }
+    nav { margin-bottom: 2rem; font-size: 0.9rem; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.85rem; color: #666; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { padding: 0.5rem 0.75rem; border: 1px solid #ddd; text-align: left; }
+    th { background: #f5f5f5; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Home</a></nav>
+  <slot />
+  <footer>
+    <p><a href="/affiliate-disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy Policy</a></p>
+  </footer>
+</body>
+</html>

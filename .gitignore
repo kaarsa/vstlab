@@ -1,0 +1,9 @@
+.env
+.env.local
+node_modules/
+dist/
+.astro/
+__pycache__/
+*.pyc
+logs/*.log
+data/keywords/processed.csv

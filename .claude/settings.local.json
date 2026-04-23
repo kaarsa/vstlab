@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(pip install *)",
+      "Bash(python -c ' *)",
+      "Bash(python job_deals_updater.py)",
+      "Bash(gh auth *)",
+      "Bash(git -C D:/prokkis remote -v)",
+      "Bash(git config *)",
+      "Bash(node -e \"const p=require\\('./D:/prokkis/site/node_modules/astro/package.json'\\);console.log\\(p.version\\)\")",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/astro/package.json'\\).version\\)\")"
+    ]
+  }
+}

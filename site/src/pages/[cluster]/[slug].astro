@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const clusters = [
+    'reverb','compressor','eq','synth','bundle','mastering','delay',
+    'saturation','distortion','modulation','vocal','drums','piano',
+    'daw-specific','genre','deals','general'
+  ];
+  const paths = [];
+  for (const cluster of clusters) {
+    let entries: any[] = [];
+    try {
+      entries = await getCollection(cluster as any);
+    } catch { continue; }
+    for (const entry of entries) {
+      // Astro v6 glob loader uses entry.id (filename without extension)
+      paths.push({
+        params: { cluster, slug: entry.id },
+        props: { entry, cluster },
+      });
+    }
+  }
+  return paths;
+}
+
+const { entry, cluster } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, date, tags } = entry.data;
+---
+<Base title={title} description={description}>
+  <article>
+    <p style="font-size:0.8rem;color:#888;">{new Date(date).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'})} · {cluster}</p>
+    <Content />
+    {tags && tags.length > 0 && (
+      <p style="margin-top:2rem;font-size:0.85rem;color:#666;">
+        Tags: {tags.join(', ')}
+      </p>
+    )}
+  </article>
+</Base>

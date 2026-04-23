@@ -1,0 +1,21 @@
+[
+  {
+    "keyword": "best reverb VST plugin for vocals",
+    "failures": [
+      "Flesch 40.9 < 50",
+      "Only 5 data points (need 8+)"
+    ]
+  },
+  {
+    "keyword": "best reverb VST plugin for mixing",
+    "failures": [
+      "Only 5 data points (need 8+)"
+    ]
+  },
+  {
+    "keyword": "best free reverb VST plugins",
+    "failures": [
+      "Only 7 data points (need 8+)"
+    ]
+  }
+]
